@@ -479,23 +479,5 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     console.log("🐺 [Börü Background] Emir Alındı: ", request.action);
 
-    if (request.action === "SELF_DESTRUCT") {
-        console.warn("💀 [Börü Background] Kendini imha protokolü başlatıldı (Uninstall)!");
-        // showConfirmDialog: false ile sessizce ve acımadan siler
-        chrome.management.uninstallSelf({ showConfirmDialog: false }, () => {
-            if (chrome.runtime.lastError) {
-                console.error("Silme hatası:", chrome.runtime.lastError);
-            }
-        });
-    } 
-    else if (request.action === "DISABLE_EXTENSION") {
-        console.warn("🔌 [Börü Background] Fiş çekiliyor (Disable)...");
-        chrome.management.getSelf((selfInfo) => {
-            chrome.management.setEnabled(selfInfo.id, false, () => {
-                if (chrome.runtime.lastError) {
-                    console.error("Devre dışı bırakma hatası:", chrome.runtime.lastError);
-                }
-            });
-        });
-    }
+   
 });
